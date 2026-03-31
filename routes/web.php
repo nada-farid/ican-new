@@ -11,8 +11,10 @@ Route::group(['as' => 'frontend.'], function () {
     Route::get('/career/{job_id?}', 'CareerController@career')->name('career');
     Route::post('/career/store', 'CareerController@store')->name('career.store');
     Route::get('/jobs', 'CareerController@jobs')->name('jobs');
+    Route::get('/faq', 'FaqController@faq')->name('faq');
     Route::get('/contact', 'ContactUsController@contact')->name('contact');
     Route::post('/contact/store', 'ContactUsController@store')->name('contact.store');
+    Route::get('/honored', 'HonorController@honored')->name('honored');
     Route::get('/clear-cache', 'HomeController@cache');
    
 

@@ -45,6 +45,7 @@ class SettingTableSeeder extends Seeder
             'counter_2_icon'=>'fas fa-comments',
             'counter_3_icon'=>'fas fa-chalkboard-teacher',
             'counter_4_icon'=>'fas fa-handshake',
+            'honor_text' => 'التكريم في ICan ليس احتفالًا، بل هو اعتراف منظّم بالتجربة الإنسانية وتحويلها إلى قيمة.',
             
             
         ]);

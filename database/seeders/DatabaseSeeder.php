@@ -20,6 +20,10 @@ class DatabaseSeeder extends Seeder
             OfferSeeder::class,
             DataSeeder::class,
             HonorSeeder::class,
+            HonorObjectiveSeeder::class,
+            HonorSystemSeeder::class,
+            DontWeDoSeeder::class,
+            FaqSeeder::class,
         ]);
     }
 }

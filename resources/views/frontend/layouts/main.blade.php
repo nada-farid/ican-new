@@ -76,9 +76,9 @@
         <li class="nav-item">  <a class="nav-link" href="{{route('frontend.about')}}"> من نحن  </a>  </li>
         <li class="nav-item">  <a class="nav-link" href="community.html"> المجتمع   </a>  </li>
         <li class="nav-item">  <a class="nav-link" href="stories.html"> قصص من الواقع   </a>  </li>
-        <li class="nav-item">  <a class="nav-link" href="honored.html"> كيف نُكرّم في ICan؟   </a>  </li>
-        <li class="nav-item">  <a class="nav-link" href="faq.html">  الأسئلة الشائعة  </a>  </li>
-        <li class="nav-item">  <a class="nav-link" href="contact.html">   تواصل معنا  </a>  </li>
+        <li class="nav-item">  <a class="nav-link" href="{{route('frontend.honored')}}"> كيف نُكرّم في ICan؟   </a>  </li>
+        <li class="nav-item">  <a class="nav-link" href="{{route('frontend.faq')}}">  الأسئلة الشائعة  </a>  </li>
+        <li class="nav-item">  <a class="nav-link" href="{{route('frontend.contact')}}">   تواصل معنا  </a>  </li>
 
         <!-- <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle"
@@ -109,13 +109,13 @@
 
   <div class="offcanvas-body">
     <ul class="navbar-nav">
-      <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
-        <li class="nav-item"><a class="nav-link" href="aboutus.html">من نحن </a></li>
+      <li class="nav-item"><a class="nav-link" href="{{route('frontend.home')}}">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{route('frontend.about')}}">من نحن </a></li>
        <li class="nav-item"><a class="nav-link" href="community.html">المجتمع  </a></li>
        <li class="nav-item"><a class="nav-link" href="stories.html">قصص من الواقع   </a></li>
-              <li class="nav-item"><a class="nav-link" href="honored.html"> كيف نُكرّم في ICan؟      </a></li>
-              <li class="nav-item"><a class="nav-link" href="faq.html"> الأسئلة الشائعة </a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">تواصل معنا</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{route('frontend.honored')}}"> كيف نُكرّم في ICan؟      </a></li>
+              <li class="nav-item"><a class="nav-link" href="{{route('frontend.faq')}}"> الأسئلة الشائعة </a></li>
+        <li class="nav-item"><a class="nav-link" href="{{route('frontend.contact')}}">تواصل معنا</a></li>
 <!-- 
       <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse"

@@ -14,12 +14,23 @@ class ContactUsController extends Controller
     public function contact(){
         return view('frontend.contact');
     }
-    public function store(StoreContactRequest $request)
+    public function store(Request $request)
     {
-        $contact = Contact::create($request->all());
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'subject' => 'required',
+            'message' => 'required',
+        ]);
+
+        Contact::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'subject' => $request->subject,
+            'message' => $request->message,
+        ]);
 
         Alert::success(trans('front.Success'), trans('front.SavedSuccessfully'));
-
-        return redirect()->back();
+        return redirect()->route('frontend.contact');
     }
 }

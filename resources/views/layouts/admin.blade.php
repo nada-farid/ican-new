@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="utf-8" />
@@ -21,7 +21,7 @@
     <div id="app">
         <x-sidebar />
 
-        <div class="relative md:ml-64 bg-blueGray-50 min-h-screen">
+        <div class="relative bg-blueGray-50 min-h-screen" style="margin-right: 16rem;">
             <x-nav />
 
             <div class="relative bg-pink-600 md:pt-32 pb-32 pt-12">
