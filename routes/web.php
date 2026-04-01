@@ -15,6 +15,8 @@ Route::group(['as' => 'frontend.'], function () {
     Route::get('/contact', 'ContactUsController@contact')->name('contact');
     Route::post('/contact/store', 'ContactUsController@store')->name('contact.store');
     Route::get('/honored', 'HonorController@honored')->name('honored');
+    Route::get('stories','StoryController@stories')->name('stories');
+    Route::get('story/{story}','StoryController@story')->name('story');
     Route::get('/clear-cache', 'HomeController@cache');
    
 

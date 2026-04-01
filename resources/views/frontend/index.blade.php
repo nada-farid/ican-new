@@ -173,16 +173,7 @@
 
 
                 <div class="swiper-slide">
-                    <div class="testimonial-card">
-                        <img src="{{$story->image->first()['url'] ?? ''}}" alt="">
-                        <div class="card-body">
-
-                            <p>
-                                {{Str::limit($story->title, 120 , '...')}}
-                            </p>
-                            <button class="read-btn">اقرأ التجربة</button>
-                        </div>
-                    </div>
+                    @include('frontend.partials.componets.story-card', ['story' => $story])
                 </div>
                 @endforeach
 
