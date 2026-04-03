@@ -83,6 +83,10 @@ class Edit extends Component
                 'string',
                 'required',
             ],
+            'story.admin_reply' => [
+                'string',
+                'nullable',
+            ],
             'mediaCollections.story_image' => [
                 'array',
                 'nullable',

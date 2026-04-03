@@ -17,6 +17,7 @@ class Comment extends Model
     protected $fillable = [
         'user_id',
         'story_id',
+        'body',
     ];
 
     public $orderable = [

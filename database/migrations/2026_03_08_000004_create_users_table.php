@@ -17,6 +17,7 @@ class CreateUsersTable extends Migration
             $table->string('remember_token')->nullable();
             $table->string('locale')->nullable();
             $table->boolean('is_approved')->default(0)->nullable();
+            $table->string('user_type')->default('user');
             $table->timestamps();
             $table->softDeletes();
         });

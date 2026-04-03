@@ -58,6 +58,8 @@ return [
     'change_password_success'        => 'تم تغير كلمة المرور بنجاح',
     'delete_account_success'         => 'تم حذف الحساب بنجاح',
     'saved'                          => 'تم الحفظ',
+    'deleted'                        => 'تم الحذف بنجاح.',
+    'register_success'               => 'تم إنشاء حسابك. يرجى التحقق من بريدك الإلكتروني عند الطلب.',
     'profile_information'            => 'معلومات الملف الشخصي',
     'all_messages'                   => 'جميع الرسائل',
     'new_message'                    => 'رسالة جديدة',

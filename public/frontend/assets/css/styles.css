@@ -61,6 +61,17 @@ align-items:center
   color:var(--secondary);
 
 }
+
+/* تسجيل الخروج: مرئي على خلفية الهيدر الفاتحة */
+.profile-btn.is-logout{
+  background:transparent;
+  color:var(--third);
+  border:2px solid var(--third);
+}
+.profile-btn.is-logout:hover{
+  background:var(--third);
+  color:var(--secondary);
+}
 /* ===== Navbar ===== */
 .navbar{
   background:var(--primary);
@@ -1852,6 +1863,40 @@ color: var(--secondary);
   cursor:pointer;
 }
 
+.story-actions .story-action-btn{
+  background:none;
+  border:none;
+  padding:0;
+  margin:0;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.story-actions .story-action-btn.is-active{
+  color:var(--third);
+  font-weight:600;
+}
+
+.story-comments-list{
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px solid var(--grey);
+}
+
+.story-comment-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--grey);
+  font-size:15px;
+}
+
+.story-comment-item:last-child{
+  border-bottom:none;
+}
+
 @media(max-width:600px){
   .story-header,
   .story-body{
@@ -1939,6 +1984,12 @@ margin: 0 auto;
 .profile-header h2{
   margin:0;
   font-weight:600;
+}
+
+.profile-header p{
+  margin:10px 0 0;
+  font-size:14px;
+  opacity:0.95;
 }
 
 /* Tabs */
@@ -2035,6 +2086,22 @@ button:hover{
   }
 }
 
+/* Tab triggers: match mock (row of tabs, not stacked full-width buttons) */
+.tabs .tab-btn{
+  background:transparent;
+  border:none;
+  width:auto;
+  flex:1;
+  box-sizing:border-box;
+  font-family:inherit;
+}
+
+.profile-wrapper form button[type="submit"]{
+  width:100%;
+  padding:10px;
+  font-size:15px;
+}
+
 
 /*login*/
 .auth-card{
@@ -2067,9 +2134,7 @@ button:hover{
   color:var(--muted-primary);
 }
 
-
-
-button{
+.auth-card button{
   width:100%;
   background:var(--third);
   color:#fff;
@@ -2080,7 +2145,7 @@ button{
   font-size:15px;
 }
 
-button:hover{
+.auth-card button:hover{
   opacity:0.9;
 }
 

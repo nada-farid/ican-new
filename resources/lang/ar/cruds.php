@@ -167,6 +167,8 @@ return [
             'title_helper'       => ' ',
             'description'        => 'الوصف',
             'description_helper' => ' ',
+            'admin_reply'        => 'رد الإدارة (يظهر للمستخدم في حسابه)',
+            'admin_reply_helper' => 'اختياري — يظهر تحت القصة في تبويب «قصصي».',
             'created_at'         => 'تاريخ الإنشاء',
             'created_at_helper'  => ' ',
             'updated_at'         => 'تاريخ التحديث',

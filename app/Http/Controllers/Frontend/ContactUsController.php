@@ -3,10 +3,8 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreContactRequest;
 use App\Models\Contact;
 use Illuminate\Http\Request;
-use Alert;
 
 class ContactUsController extends Controller
 {
@@ -30,7 +28,8 @@ class ContactUsController extends Controller
             'message' => $request->message,
         ]);
 
-        Alert::success(trans('front.Success'), trans('front.SavedSuccessfully'));
-        return redirect()->route('frontend.contact');
+        return redirect()
+            ->route('frontend.contact')
+            ->with('success', trans('global.saved'));
     }
 }

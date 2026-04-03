@@ -4,6 +4,7 @@
    
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
  <title>ICAN</title>
 <!-- Bootstrap RTL -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -46,9 +47,27 @@
       <div class="social-icons">   <a href="{{$setting->twitter}}"><i class="fab fa-x-twitter"></i></a></div> 
       </div>
 
-     <button class="profile-btn" onclick="window.location.href='Profile.html'">
-        <i class="fa-solid fa-user me-1"></i> حسابي
-      </button>
+      @auth
+        @if(auth()->user()->canAccessDashboard())
+          <a class="profile-btn text-decoration-none d-inline-block" href="{{ route('admin.home') }}">
+            <i class="fa-solid fa-gauge me-1"></i> لوحة التحكم
+          </a>
+        @else
+          <a class="profile-btn text-decoration-none d-inline-block" href="{{ route('frontend.account') }}">
+            <i class="fa-solid fa-user me-1"></i> حسابي
+          </a>
+        @endif
+        <form action="{{ route('logout') }}" method="POST" class="d-inline-flex ms-2 align-items-center">
+          @csrf
+          <button type="submit" class="profile-btn is-logout">
+            <i class="fa-solid fa-right-from-bracket me-1"></i> تسجيل الخروج
+          </button>
+        </form>
+      @else
+        <a class="profile-btn text-decoration-none d-inline-block" href="{{ route('login') }}">
+          <i class="fa-solid fa-user me-1"></i> تسجيل الدخول
+        </a>
+      @endauth
 
 
     </div>
@@ -116,6 +135,27 @@
               <li class="nav-item"><a class="nav-link" href="{{route('frontend.honored')}}"> كيف نُكرّم في ICan؟      </a></li>
               <li class="nav-item"><a class="nav-link" href="{{route('frontend.faq')}}"> الأسئلة الشائعة </a></li>
         <li class="nav-item"><a class="nav-link" href="{{route('frontend.contact')}}">تواصل معنا</a></li>
+      @auth
+        <li class="nav-item pt-2 mt-2 border-top border-secondary">
+          @unless(auth()->user()->canAccessDashboard())
+            <a class="nav-link" href="{{ route('frontend.account') }}"><i class="fa-solid fa-user me-1"></i> حسابي</a>
+          @else
+            <a class="nav-link" href="{{ route('admin.home') }}"><i class="fa-solid fa-gauge me-1"></i> لوحة التحكم</a>
+          @endunless
+        </li>
+        <li class="nav-item">
+          <form action="{{ route('logout') }}" method="POST" class="px-3">
+            @csrf
+            <button type="submit" class="btn w-100 text-start nav-link border-0 p-0" style="color: inherit;">
+              <i class="fa-solid fa-right-from-bracket me-1"></i> تسجيل الخروج
+            </button>
+          </form>
+        </li>
+      @else
+        <li class="nav-item pt-2 mt-2 border-top border-secondary">
+          <a class="nav-link" href="{{ route('login') }}"><i class="fa-solid fa-user me-1"></i> تسجيل الدخول</a>
+        </li>
+      @endauth
 <!-- 
       <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse"
@@ -133,6 +173,32 @@
     </ul>
   </div>
 </div>
+
+@if(session('success'))
+  <div class="container mt-3">
+    <div class="alert alert-success alert-dismissible fade show text-center mb-0" role="alert">
+      {{ session('success') }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </div>
+@endif
+@if(session('error'))
+  <div class="container mt-3">
+    <div class="alert alert-danger alert-dismissible fade show text-center mb-0" role="alert">
+      {{ session('error') }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </div>
+@endif
+@if(session('status'))
+  <div class="container mt-3">
+    <div class="alert alert-info alert-dismissible fade show text-center mb-0" role="alert">
+      {{ session('status') }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </div>
+@endif
+
  @yield('content')
 <!------footer------>
 <div class="footer ">

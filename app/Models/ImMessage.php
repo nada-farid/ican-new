@@ -26,4 +26,22 @@ class ImMessage extends Model
     {
         return $this->belongsTo(User::class)->withTrashed();
     }
+
+    /**
+     * Messages sent by dashboard team (admin/staff) in conversations that include this user.
+     */
+    public function scopeFromDashboardTeamToUser($query, User $recipient)
+    {
+        return $query
+            ->whereHas('conversation', function ($q) use ($recipient) {
+                $q->whereHas('recipients', fn ($r) => $r->where('users.id', $recipient->id));
+            })
+            ->where('im_messages.user_id', '!=', $recipient->id)
+            ->whereHas('user', function ($q) {
+                $q->where(function ($q2) {
+                    $q2->whereIn('users.user_type', [User::TYPE_ADMIN, User::TYPE_STAFF])
+                        ->orWhereHas('roles', fn ($r) => $r->where('roles.title', 'Admin'));
+                });
+            });
+    }
 }

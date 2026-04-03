@@ -25,13 +25,11 @@ use App\Http\Controllers\Auth\UserProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
-
-Auth::routes(['verify' => true]);
+Auth::routes(['verify' => false]);
 
 Route::get('email/approval', [ApprovalController::class, 'show'])->name('approval.notice');
 
-Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'verified', 'approved']], function () {
+Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'dashboard', 'approved']], function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
 
     // Permissions

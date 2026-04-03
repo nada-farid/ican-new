@@ -18,6 +18,7 @@ class UsersTableSeeder extends Seeder
                 'remember_token'    => null,
                 'email_verified_at' => now(),
                 'is_approved'       => true,
+                'user_type'         => 'admin',
                 'locale'            => '',
             ],
         ];

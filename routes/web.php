@@ -18,10 +18,16 @@ Route::group(['as' => 'frontend.'], function () {
     Route::get('stories','StoryController@stories')->name('stories');
     Route::get('story/{story}','StoryController@story')->name('story');
     Route::get('/clear-cache', 'HomeController@cache');
-   
 
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/account', 'AccountController@show')->name('account');
+        Route::post('/account/story', 'AccountController@storeStory')->name('account.story.store');
+        Route::post('/account/contact', 'AccountController@storeContact')->name('account.contact');
 
-    
+        Route::post('story/{story}/like', 'StoryInteractionController@toggleLike')->name('story.like');
+        Route::post('story/{story}/comment', 'StoryInteractionController@storeComment')->name('story.comment');
+        Route::post('story/{story}/share', 'StoryInteractionController@toggleShare')->name('story.share');
+    });
 });
 
 Route::get('/change-language/{language}', function ($language) {

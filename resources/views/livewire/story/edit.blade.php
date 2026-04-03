@@ -20,6 +20,16 @@
             {{ trans('cruds.story.fields.description_helper') }}
         </div>
     </div>
+    <div class="form-group {{ $errors->has('story.admin_reply') ? 'invalid' : '' }}">
+        <label class="form-label" for="admin_reply">{{ trans('cruds.story.fields.admin_reply') }}</label>
+        <textarea class="form-control" name="admin_reply" id="admin_reply" rows="3" wire:model.defer="story.admin_reply"></textarea>
+        <div class="validation-message">
+            {{ $errors->first('story.admin_reply') }}
+        </div>
+        <div class="help-block">
+            {{ trans('cruds.story.fields.admin_reply_helper') }}
+        </div>
+    </div>
     <div class="form-group {{ $errors->has('mediaCollections.story_image') ? 'invalid' : '' }}">
         <label class="form-label" for="image">{{ trans('cruds.story.fields.image') }}</label>
         <x-dropzone id="image" name="image" action="{{ route('admin.stories.storeMedia') }}" collection-name="story_image" max-file-size="20" max-width="400" max-height="300" max-files="1" />

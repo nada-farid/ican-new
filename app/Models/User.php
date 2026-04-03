@@ -7,7 +7,6 @@ use App\Support\HasAdvancedFilter;
 use Carbon\Carbon;
 use DateTimeInterface;
 use Hash;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,9 +14,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference
 {
     use HasFactory, HasAdvancedFilter, Notifiable, SoftDeletes;
+
+    public const TYPE_USER = 'user';
+
+    public const TYPE_ADMIN = 'admin';
+
+    public const TYPE_STAFF = 'staff';
 
     public $table = 'users';
 
@@ -36,6 +41,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         'password',
         'locale',
         'is_approved',
+        'user_type',
     ];
 
     protected $dates = [
@@ -52,6 +58,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         'email_verified_at',
         'locale',
         'is_approved',
+        'user_type',
     ];
 
     public $filterable = [
@@ -76,6 +83,35 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     public function alerts()
     {
         return $this->belongsToMany(UserAlert::class)->withPivot('seen_at');
+    }
+
+    public function stories()
+    {
+        return $this->hasMany(Story::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function storyShares()
+    {
+        return $this->hasMany(StoryShare::class);
+    }
+
+    public function canAccessDashboard(): bool
+    {
+        if (in_array($this->user_type, [self::TYPE_ADMIN, self::TYPE_STAFF], true)) {
+            return true;
+        }
+
+        return $this->roles()->where('title', 'Admin')->exists();
     }
 
     public function preferredLocale()

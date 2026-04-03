@@ -15,7 +15,7 @@
         <div class="row">
             <!-- Card 1 -->
             @foreach($stories as $story)
-            <div class="col-md-3">
+            <div class="col-md-3 @if($loop->index > 3) mt-4 @endif">
 
                 @include('frontend.partials.componets.story-card', ['story' => $story])
             </div>

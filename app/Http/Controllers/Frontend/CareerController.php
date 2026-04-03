@@ -8,7 +8,6 @@ use App\Models\Job;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use App\Models\Career;
 use Illuminate\Http\Request;
-use Alert;
 
 class CareerController extends Controller
 {
@@ -24,9 +23,7 @@ class CareerController extends Controller
 
         $career->addMedia($request->cv)->toMediaCollection('cv');
 
-        Alert::success(trans('front.Success'), trans('front.SavedSuccessfully'));
-
-        return redirect()->back();
+        return redirect()->back()->with('success', trans('global.saved'));
     }
 
     public function jobs(){

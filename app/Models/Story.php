@@ -51,6 +51,7 @@ class Story extends Model implements HasMedia
     protected $fillable = [
         'title',
         'description',
+        'admin_reply',
         'user_id',
         'category_id',
         'type',
@@ -100,6 +101,21 @@ class Story extends Model implements HasMedia
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class)->latest();
+    }
+
+    public function storyShares()
+    {
+        return $this->hasMany(StoryShare::class);
     }
 
     public function getTypeLabelAttribute($value)

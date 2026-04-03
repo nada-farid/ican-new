@@ -66,7 +66,7 @@ class Kernel extends HttpKernel
         'password.confirm' => \Illuminate\Auth\Middleware\RequirePassword::class,
         'signed'           => \App\Http\Middleware\ValidateSignature::class,
         'throttle'         => \Illuminate\Routing\Middleware\ThrottleRequests::class,
-        'verified'         => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'approved'         => \App\Http\Middleware\EnsureUserIsApproved::class,
+        'dashboard'        => \App\Http\Middleware\EnsureCanAccessDashboard::class,
     ];
 }
