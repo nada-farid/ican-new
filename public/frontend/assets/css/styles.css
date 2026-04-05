@@ -922,16 +922,18 @@ text-align: center;
     background: #eaeaea;
 }
 
+/* سهم بسيط بدون اعتماد على خط Font Awesome داخل ::after (يظهر أحياناً مربعاً) */
 ul.custom-list li::after {
-    font-family: "Font Awesome 6 Free"; 
-    content: "\f064"; 
-    font-weight: 900;
+    content: "";
     position: absolute;
-    right: 10px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #DF1F5A;
-    font-size: 10px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 0 6px 9px;
+    border-color: transparent transparent transparent var(--third);
 }
 /* ===== MODAL ===== */
 .modal-overlay{
@@ -1002,22 +1004,25 @@ ul.custom-list li::after {
   text-align:right;
 }
 
-.filter-buttons button{
-  border: solid 2px #fff;
+/* أغلب الخصائص من `button` العامة في نهاية الملف تفرض لوناً أبيض؛ هنا نفرض ألواناً واضحة للفلتر */
+.forum-layout .filter-buttons button{
+  border: solid 2px var(--third);
   border-bottom: solid 3px var(--third);
-  background: none;
+  background: #fff;
+  color: var(--primary);
   padding:8px 24px;
   margin-left:10px;
   border-radius:24px;
   cursor:pointer;
   transition:.3s;
+  font-weight: 600;
 }
 
-.filter-buttons button.active,
-.filter-buttons button:hover{
-border: solid thin var(--third);
-background: var(--third);
-color: var(--secondary);
+.forum-layout .filter-buttons button.active,
+.forum-layout .filter-buttons button:hover{
+  border: solid thin var(--third);
+  background: var(--third);
+  color: #fff;
 }
 
 
@@ -1368,6 +1373,17 @@ color: var(--secondary);
 .page-btn.disabled{
     opacity:.4;
     pointer-events:none;
+}
+
+.pagination .page-btn i{
+    color: var(--primary);
+    font-size: 15px;
+    line-height: 1;
+    display: inline-block;
+}
+
+.pagination .page-btn.active i{
+    color: #fff;
 }
 
 .dots{
@@ -1953,7 +1969,6 @@ margin: 0 auto;
   .slide-content .btn {margin-bottom: 5px; width: 100%;}
 .inside-about .about-card {height: auto; margin-bottom: 10px;}
 .search-wrapper {width: 90%;}
-.stats-area {display: none;}
 }
 
 
